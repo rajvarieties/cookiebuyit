@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; font-size: 14px; color: #1f2937; background: #eef0f3; }
+.scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+/* .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); } */
+
+/* Excel-style grid */
+.grid-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+.grid-table th, .grid-table td { border-right: 1px solid #d9dde3; border-bottom: 1px solid #d9dde3; padding: 7px 10px; white-space: nowrap; }
+.grid-table th:last-child, .grid-table td:last-child { border-right: 0; }
+.grid-table thead th { background: #eef1f5; font-weight: 600; text-align: left; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid #c4cad3; }
+.grid-table tbody tr:hover td { background: #f3f7fd; }
+.grid-table tbody tr.blank td { height: 33px; background: #fff; }
+.grid-table td.num, .grid-table th.num { text-align: right; }
+.grid-table td.rn, .grid-table th.rn { width: 42px; text-align: center; color: #6b7280; background: #f7f8fa; }
+
+@media print {
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: absolute; left: 0; top: 0; }
+  .modal-root, .modal-panel { position: static !important; max-height: none !important; overflow: visible !important; background: #fff !important; }
+  .no-print { display: none !important; }
+}
